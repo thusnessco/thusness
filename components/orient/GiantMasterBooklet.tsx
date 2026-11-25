@@ -183,8 +183,9 @@ export function GiantMasterBooklet({
           while (placed < 280 && n < 40000) {
             const a = seed(++n) * Math.PI * 2;
             const r = Math.sqrt(seed(++n)) * 55;
-            const px = 820 + Math.cos(a) * r;
-            const py = 220 + Math.sin(a) * r;
+            // Round so server and browser trig agree; raw values drift past the 12th digit and fail hydration.
+            const px = Math.round((820 + Math.cos(a) * r) * 10) / 10;
+            const py = Math.round((220 + Math.sin(a) * r) * 10) / 10;
             let ok = true;
             for (const d of dots) {
               const dx = d.x - px;

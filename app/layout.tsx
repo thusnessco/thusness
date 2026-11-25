@@ -25,8 +25,7 @@ function metadataBaseUrl(): URL {
 export const metadata: Metadata = {
   metadataBase: metadataBaseUrl(),
   title: "Thusness",
-  description:
-    "A quiet hour of guided noticing — small groups, one-on-one, and ongoing guidance.",
+  description: "A map of the practice.",
   // Single source: `metadata.icons` only. Do not set `shortcut` — Next emits it
   // before `rel="icon"`, and Safari often prefers that first `<link>`.
   icons: {
